@@ -69,6 +69,7 @@ Condensed from https://guavahealth.com/api-portal/documentation (signed-in page,
 - **`bowel_movement` tags are free-form** (sandbox): `tags: ["diaper","dirty"]` accepted.
 - **`symptoms` without `severity`** (sandbox): a new name "Wet diaper" with no severity accepted.
 - **Live symptom write** with a new name ("Vomiting", severity 3, notes) accepted on a dependent's grant.
+- **`notes` on a metric** (sandbox): `body_temperature` with `notes` returned `accepted: 1`; a same-day `metrics/_search` came back empty, so whether the note is kept is unconfirmed.
 - No image or attachment endpoint known; uploads are web-app only (`docs/web-app.md`).
 
 ## OAuth 2.1
