@@ -64,6 +64,13 @@ Condensed from https://guavahealth.com/api-portal/documentation (signed-in page,
 - **`GET /fhir/R4/Observation` returns 200 on live**, although it isn't in the documented list. Its
   contents were not inspected.
 
+## Tested 2026-11-22
+
+- **`bowel_movement` tags are free-form** (sandbox): `tags: ["diaper","dirty"]` accepted.
+- **`symptoms` without `severity`** (sandbox): a new name "Wet diaper" with no severity accepted.
+- **Live symptom write** with a new name ("Vomiting", severity 3, notes) accepted on a dependent's grant.
+- No image or attachment endpoint known; uploads are web-app only (`docs/web-app.md`).
+
 ## OAuth 2.1
 
 Confidential clients only. PKCE S256, Pushed Authorization Requests (PAR) and

@@ -609,6 +609,8 @@ def cmd_metric(a) -> None:
         e["unit"] = a.unit
     if a.method:
         e["method"] = a.method
+    if getattr(a, "notes", None):
+        e["notes"] = a.notes
     body = {"source": a.source, "log_type": "manual", "entries": [ident(e, a.id)]}
     if a.dry_run:
         out({"dry_run": True, "profile": resolve(a.profile), "POST": "/v1/metrics", "body": body}); return
@@ -617,6 +619,8 @@ def cmd_metric(a) -> None:
 
 def cmd_water(a) -> None:
     e = {"time": iso(a.time), "volume": {"value": a.ml, "code": "mL"}}
+    if getattr(a, "notes", None):
+        e["notes"] = a.notes
     body = {"source": a.source, "log_type": "manual", "entries": [ident(e, a.id)]}
     if a.dry_run:
         out({"dry_run": True, "profile": resolve(a.profile), "POST": "/v1/water", "body": body}); return
@@ -894,6 +898,7 @@ def main() -> None:
     s.add_argument("--time", default="now")
     s.add_argument("--source", default=os.environ.get("GUAVA_SOURCE", "guavahealth.com"),
                    help="reverse-DNS or domain of where the reading came from")
+    s.add_argument("--notes", help="free text, untested on metrics/water (2026-11-22)")
     s.add_argument("--id")
     s.add_argument("--dry-run", action="store_true")
     s.set_defaults(fn=cmd_metric)
@@ -902,6 +907,7 @@ def main() -> None:
     s.add_argument("--ml", type=float, required=True)
     s.add_argument("--time", default="now")
     s.add_argument("--source", default=os.environ.get("GUAVA_SOURCE", "guavahealth.com"))
+    s.add_argument("--notes", help="free text, untested on metrics/water (2026-11-22)")
     s.add_argument("--id")
     s.add_argument("--dry-run", action="store_true")
     s.set_defaults(fn=cmd_water)

@@ -164,15 +164,81 @@ def log_entry(type: str, profile: str | None = None, entries: list[dict] | None 
                notes=notes, id=id, dry_run=dry_run)
 
 
+VOMIT_SEVERITY = {"small": 3, "medium": 5, "large": 7, "projectile": 9}
+
+
+def _entry(type_: str, e: dict, profile, time, notes, id, dry_run):
+    e = {"time": time, **{k: v for k, v in e.items() if v is not None}}
+    if notes:
+        e["notes"] = notes
+    if id:
+        e["identifier"] = [{"value": id}]
+    return run(cli.cmd_log, profile=profile, type=type_, json=json.dumps([e]), field=None,
+               time=time, notes=None, id=None, dry_run=dry_run)
+
+
+@mcp.tool()
+def log_symptom(name: str, profile: str | None = None, severity: int | None = None,
+                time: str = "now", notes: str | None = None, id: str | None = None,
+                dry_run: bool = False) -> Any:
+    """Log a symptom (data entry `symptoms`): cough, rash, fever, vomiting, ... severity 0-10,
+    optional. A new name creates the symptom, so reuse a consistent name ("Vomiting", not
+    "Threw up"). Put details (colour, amount, context) in `notes`."""
+    return _entry("symptoms", {"symptom_name": name, "severity": severity}, profile, time,
+                  notes, id, dry_run)
+
+
+@mcp.tool()
+def log_vomit(profile: str | None = None, amount: str = "small", time: str = "now",
+              notes: str | None = None, id: str | None = None, dry_run: bool = False) -> Any:
+    """Log a vomiting episode: symptom "Vomiting" with severity from `amount` (small 3,
+    medium 5, large 7, projectile 9). Spit-up / posset counts as small; say so in `notes`."""
+    sev = VOMIT_SEVERITY.get((amount or "small").lower())
+    if sev is None:
+        return {"error": f"amount must be one of {list(VOMIT_SEVERITY)}"}
+    return _entry("symptoms", {"symptom_name": "Vomiting", "severity": sev}, profile, time,
+                  f"{amount.capitalize()} vomit." + (f" {notes}" if notes else ""), id, dry_run)
+
+
+@mcp.tool()
+def log_diaper(kind: str, profile: str | None = None, bristol_type: int | None = None,
+               time: str = "now", notes: str | None = None, id: str | None = None,
+               dry_run: bool = False) -> Any:
+    """Log a nappy/diaper change. kind: wet | dirty | mixed. Dirty is a `bowel_movement` tagged
+    diaper,dirty (bristol_type 1-7 optional); wet is the symptom "Wet diaper" (the API has no
+    urine type), so wet counts show up in the symptom history. Mixed writes both."""
+    kind = (kind or "").lower()
+    if kind not in ("wet", "dirty", "mixed"):
+        return {"error": "kind must be wet, dirty or mixed"}
+    out = {}
+    if kind in ("dirty", "mixed"):
+        out["dirty"] = _entry("bowel_movement", {"bristol_type": bristol_type,
+                              "tags": ["diaper", kind]}, profile, time, notes,
+                              id and f"{id}-dirty", dry_run)
+    if kind in ("wet", "mixed"):
+        out["wet"] = _entry("symptoms", {"symptom_name": "Wet diaper"}, profile, time,
+                            notes, id and f"{id}-wet", dry_run)
+    return out if kind == "mixed" else next(iter(out.values()))
+
+
+@mcp.tool()
+def log_note(text: str, profile: str | None = None, time: str = "now", id: str | None = None,
+             dry_run: bool = False) -> Any:
+    """Free-text note on a profile's timeline (data entry `journal`), for anything with no
+    structured type: "slept badly", "seemed fine after lunch". To annotate a dose, symptom,
+    diaper or reading, pass `notes` on that tool instead."""
+    return _entry("journal", {"notes": text}, profile, time, None, id, dry_run)
+
+
 @mcp.tool()
 def log_metric(type: str, value: float, profile: str | None = None, unit: str | None = None,
                method: str | None = None, time: str = "now", source: str = "guavahealth.com",
-               id: str | None = None, dry_run: bool = False) -> Any:
+               notes: str | None = None, id: str | None = None, dry_run: bool = False) -> Any:
     """Write one numeric reading (weight, height, body_temperature, systolic_blood_pressure,
     diastolic_blood_pressure, blood_glucose, heart_rate, ...). Units are UCUM (kg, Cel, mm[Hg],
     mmol/L). Blood pressure is two calls with the same time."""
     return run(cli.cmd_metric, profile=profile, type=type, value=value, unit=unit,
-               method=method, time=time, source=source, id=id, dry_run=dry_run)
+               method=method, time=time, source=source, notes=notes, id=id, dry_run=dry_run)
 
 
 # ---------------------------------------------------------------- reads
@@ -216,11 +282,11 @@ def dose_log(profile: str | None = None, medication: str | None = None, since: s
 
 
 @mcp.tool()
-def log_water(ml: float, profile: str | None = None, time: str = "now", id: str | None = None,
-              dry_run: bool = False) -> Any:
+def log_water(ml: float, profile: str | None = None, time: str = "now", notes: str | None = None,
+              id: str | None = None, dry_run: bool = False) -> Any:
     """Log water drunk, in millilitres (POST /v1/water)."""
     return run(cli.cmd_water, profile=profile, ml=ml, time=time, source="guavahealth.com",
-               id=id, dry_run=dry_run)
+               notes=notes, id=id, dry_run=dry_run)
 
 
 def _text_or_json(fn, format, **kw):
