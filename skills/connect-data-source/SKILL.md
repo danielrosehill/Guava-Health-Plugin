@@ -12,20 +12,20 @@ credentials, never approve an OAuth consent screen for them.
 
 ## Map, V 2026-11-14
 
-- `/sources`: left column **Devices & Apps** (*N connected*), **File Uploads**, **Data Imports**,
+- `https://guavahealth.com/sources`: left column **Devices & Apps** (*N connected*), **File Uploads**, **Data Imports**,
   **Health Systems**.
-- `/sources/app`: connected sources. `/sources/app/add`: "Tap to connect to…" tiles (the
+- `https://guavahealth.com/sources/app`: connected sources. `https://guavahealth.com/sources/app/add`: "Tap to connect to…" tiles (the
   accessible tree gives the tiles no names: use the visible text via `find` or a screenshot).
   Tiles seen: Garmin, Oura, Withings, Google Health, Google Fit, Apple Health, Health Connect,
   Dexcom, FreeStyle Libre, Omron, WHOOP, iHealth, Strava, Polar, Suunto, Sleep Number,
   Ultrahuman, Coros, Morpheus, Fitbit. A connected one shows "connected".
 - Apps such as Medisafe, MyFitnessPal, Bearable come in through Apple Health / Health Connect /
   Google Fit or CSV (skill `import-csv`), not a tile.
-- `/sources/provider`: health systems (patient-portal connection). Not mapped yet (U).
+- `https://guavahealth.com/sources/provider`: health systems (patient-portal connection). Not mapped yet (U).
 - Apple Health and Health Connect sync from the phone app, not the website.
 
 ## Steps
 
 1. Which source, which profile. Check the name at top right.
-2. `/sources/app/add` → the tile. Tell the user what will open; let them complete the sign-in.
-3. Back on `/sources/app`, confirm it shows as connected. Report.
+2. `https://guavahealth.com/sources/app/add` → the tile. Tell the user what will open; let them complete the sign-in.
+3. Back on `https://guavahealth.com/sources/app`, confirm it shows as connected. Report.

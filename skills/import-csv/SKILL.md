@@ -13,7 +13,7 @@ many records with no API undo: show the user the preview and get a yes.
 
 ## Map, V 2026-11-14 (read, not imported)
 
-- `/sources/import` ("Bulk Data Import"): type buttons Activity, Alcohol, Allergy, Blood
+- `https://guavahealth.com/sources/import` ("Bulk Data Import"): type buttons Activity, Alcohol, Allergy, Blood
   Pressure, Body Temp., Bowel Movement, Energy, Food, Glucose, Journal, Lab Results, Med Usage,
   Mood, Provider, Sexual Activity, Sleep, Symptoms, Water, Weight, Custom Types; quick imports
   **Medisafe**, **Bearable**, **Visible**.
@@ -28,13 +28,13 @@ many records with no API undo: show the user the preview and get a yes.
   ```
 
   Use the medication's exact existing name (`guava meds`), or the import creates a new one.
-- Imports are listed under **Data Imports** on `/sources`.
+- Imports are listed under **Data Imports** on `https://guavahealth.com/sources`.
 
 ## Steps
 
 1. Get the source file and the profile. If converting another app's export, write the CSV to a
    temp dir with the columns above, and show the user the row count, date range and medication names.
 2. Open the profile; check the name at top right.
-3. `/sources/import` → type → **Choose File** (file-upload to the hidden input via `find`).
+3. `https://guavahealth.com/sources/import` → type → **Choose File** (file-upload to the hidden input via `find`).
 4. In the preview, map columns and units; screenshot it for the user; wait for a yes; import.
 5. Check **Data Imports** and a few entries in the app. Report counts.

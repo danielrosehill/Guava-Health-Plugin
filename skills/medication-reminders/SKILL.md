@@ -18,7 +18,7 @@ agent yet (U): watch that step and report what actually happened.**
   reminders as rows ("Daily: 08:00 Morning meds"), and **+ New**.
 - **All of a profile's reminders:** the **Reminders** button under Meds & Supplements, or profile
   menu → **Reminders**. A week strip, each due reminder with **Skip** / **Log**, and **New Reminder**.
-- **Home** (`/today`) shows today's due reminders with **Skip** / **Log**.
+- **Home** (`https://guavahealth.com/today`) shows today's due reminders with **Skip** / **Log**.
 
 ## The reminder form (New / Update Reminder), V 2026-11-14 (read, not saved)
 

@@ -84,4 +84,4 @@ The mapping is this server's convention, not Guava's:
 `bowel_movement` tags and a new symptom name without severity were both accepted.
 
 Images: the API has no upload endpoint (2026-11-22). Photos and documents go through the web app
-(`/sources/upload-files`, skill `upload-health-files`), so a voice client can't attach one.
+(`https://guavahealth.com/sources/upload-files`, skill `upload-health-files`), so a voice client can't attach one.

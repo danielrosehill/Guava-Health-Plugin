@@ -12,7 +12,7 @@ the profile and get a yes before uploading, unless the user named both.
 
 ## Map, V 2026-11-14 (a PDF uploaded and saved to a dependent's profile)
 
-- `/sources/upload-files`: "Select a file to upload or drag and drop". Supported: PDF (labs,
+- `https://guavahealth.com/sources/upload-files`: "Select a file to upload or drag and drop". Supported: PDF (labs,
   visit notes), photos, document images and videos, DICOM imaging, CCDA (XML).
 - A hidden `file-input` sits behind the drop area: `find` "file input" and give its ref to the
   browser's file-upload tool with the local path. Don't click the button (it opens the OS dialog).
@@ -21,7 +21,7 @@ the profile and get a yes before uploading, unless the user named both.
   date and name (e.g. "Maccabi - My Vaccinations"); keep them unless empty or a raw file name.
   Digitising (Reading, Classifying, Extracting) carries on after **Save**.
 - Saved files are listed under **Recent Documents** on the upload page (status *Extracting* at
-  first) and counted under **File Uploads** on `/sources`.
+  first) and counted under **File Uploads** on `https://guavahealth.com/sources`.
 - Several files in one upload open a **Bulk Upload** view, not one combined document (tested
   2026-11-14). One file per upload is the tested path.
 - **DICOM through the browser tool fails**: Claude in Chrome's file upload sends `.dcm` as
@@ -35,7 +35,7 @@ the profile and get a yes before uploading, unless the user named both.
 ## Steps
 
 1. Get the file path(s) and the profile. Switch to that profile **through the menu** (a typed
-   `/p/` URL doesn't switch it), then nav **Sources** → **File Uploads**. Check the name at top right:
+   `https://guavahealth.com/p/` URL doesn't switch it), then nav **Sources** → **File Uploads**. Check the name at top right:
    the upload goes to whichever profile is active.
 2. file-upload to the hidden input (the browser tool takes up to 10 MB per call; local paths only).
 3. In **New Document**, check the date and short name, then **Save**.

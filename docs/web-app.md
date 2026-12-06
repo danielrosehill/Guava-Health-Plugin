@@ -20,13 +20,13 @@ Status: **V 2026-11-07** means an agent ran the step on a live account. **U** me
 ## Profiles (dependents), V 2026-11-14
 
 - Profile menu: the name button at top right → the chevron **show all profiles or add a profile** →
-  one link per profile, plus **Add profile**. The account holder's link is `/today`; a dependent's
-  is `/today/p/<profile-id>`.
-- A typed `/p/<profile-id>` URL shows that profile **on that page only**: it does not switch the
-  active profile. Tested 2026-11-14: after opening `/today/p/<id>` by URL, `/sources/upload-files`
+  one link per profile, plus **Add profile**. The account holder's link is `https://guavahealth.com/today`; a dependent's
+  is `https://guavahealth.com/today/p/<profile-id>`.
+- A typed `https://guavahealth.com/p/<profile-id>` URL shows that profile **on that page only**: it does not switch the
+  active profile. Tested 2026-11-14: after opening `https://guavahealth.com/today/p/<id>` by URL, `https://guavahealth.com/sources/upload-files`
   still showed the account holder. **Always switch through the menu**, then move with the app's own
   links (nav bar **Sources**, then **File Uploads**). The app then keeps the suffix itself
-  (`/sources/p/<id>`, `/sources/upload-files/p/<id>`). Check the name at top right before every write.
+  (`https://guavahealth.com/sources/p/<id>`, `https://guavahealth.com/sources/upload-files/p/<id>`). Check the name at top right before every write.
 - The profile id is not the API's patient id. Keep it in your own private notes, never in this repo.
 - Same menu: **Data sources**, **Reminders**, **Emergency Card**, **Guava Tags**, **Family plan**,
   **Settings**.
@@ -35,11 +35,11 @@ Status: **V 2026-11-07** means an agent ran the step on a live account. **U** me
 
 | Route | What | Skill |
 |---|---|---|
-| `/today` | Home: today's reminders (Skip / Log), quick add (Add Entry, Meds, Body Temp…), Meds Taken grid | |
+| `https://guavahealth.com/today` | Home: today's reminders (Skip / Log), quick add (Add Entry, Meds, Body Temp…), Meds Taken grid | |
 | `/profile` | Basic info, biomarkers, Meds & Supplements, Conditions & Injuries, Allergies, Vaccinations, Events, Care Providers, Lifestyle; every edit is a dialog on this page | `manage-medications`, `medication-reminders`, `manage-conditions`, `add-medication-note`, `create-medication-group` |
-| `/sources`, `/sources/app`, `/sources/app/add`, `/sources/provider` | Connected sources and the connect tiles | `connect-data-source` |
-| `/sources/upload-files` | Document upload (PDF, images, DICOM, CCDA) | `upload-health-files` |
-| `/sources/import` | Bulk CSV import, 20 types + Medisafe/Bearable/Visible | `import-csv` |
+| `https://guavahealth.com/sources`, `https://guavahealth.com/sources/app`, `https://guavahealth.com/sources/app/add`, `https://guavahealth.com/sources/provider` | Connected sources and the connect tiles | `connect-data-source` |
+| `https://guavahealth.com/sources/upload-files` | Document upload (PDF, images, DICOM, CCDA) | `upload-health-files` |
+| `https://guavahealth.com/sources/import` | Bulk CSV import, 20 types + Medisafe/Bearable/Visible | `import-csv` |
 | `/nfc-settings` | Guava Tags | `manage-guava-tags` |
 
 ## Map
@@ -61,9 +61,9 @@ Status: **V 2026-11-07** means an agent ran the step on a live account. **U** me
 | New Medication form | **New Med**; fields in skill `manage-medications` | V 2026-11-14 (read) |
 | Add Condition form | fields in skill `manage-conditions` | V 2026-11-14 (read) |
 | Add Injury, Add Allergy forms | | U |
-| Upload page, hidden file-input | `/sources/upload-files` | V 2026-11-14 |
+| Upload page, hidden file-input | `https://guavahealth.com/sources/upload-files` | V 2026-11-14 |
 | New Document form after an upload, **Save** | Document Date, Document Short Name (both pre-filled by Guava from the file), Notes, Cancel / Save; then the file shows under Recent Documents as *Extracting* | V 2026-11-14 (21 PDFs saved to a dependent's profile; DICOM via the browser tool rejected as octet-stream; several files at once open a Bulk Upload view) |
-| Import page, Med Usage columns | `/sources/import` | V 2026-11-14 (read) |
+| Import page, Med Usage columns | `https://guavahealth.com/sources/import` | V 2026-11-14 (read) |
 | Guava Tags list, tag details, Edit Tag | `/nfc-settings` | V 2026-11-14 (read) |
 | Saving a note with **Update** | | U |
 | Saving a reminder, a new medication, a condition, a tag; Skip/Log; imports | | U |
