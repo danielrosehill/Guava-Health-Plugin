@@ -8,7 +8,7 @@ compatibility: Claude Code with a browser tool (Claude in Chrome or similar) and
 # Import CSV (web)
 
 Prefer the API for a handful of entries (`log-medication`, `log-health-entry`). Use this for bulk
-history. Read `docs/web-app.md` first. **No import has been run by an agent yet (U).** Imports write
+history. Read `docs/web-app.md` first. **One import has been run by an agent: Lab Results, V 2026-12-06.** Imports write
 many records with no API undo: show the user the preview and get a yes.
 
 ## Map, V 2026-11-14 (read, not imported)
@@ -28,6 +28,31 @@ many records with no API undo: show the user the preview and get a yes.
   ```
 
   Use the medication's exact existing name (`guava meds`), or the import creates a new one.
+- **Lab Results columns, V 2026-12-06 (a 20-row single-date lab CSV imported and checked):**
+  *Date*, *Test Name*, *Value*, *Unit* (optional), *Reference Range* (optional), *LOINC Code*
+  (optional), *Timezone* (optional). No flag / abnormal column: Guava works out in/out of range itself
+  from the range. Guava's example, long format (one row per result):
+
+  ```csv
+  Date,Test Name,Value,Unit,Reference Range
+  2026-01-15,LDL Cholesterol,110,mg/dL,<100
+  ```
+
+  Wide format also accepted: `Test Name,Reference Range,<date>,<date>…`, one row per test. The unit can
+  sit in its own column, in the range (`5-10 mg/dL`), with the value (`110 mg/dL`) or with the test name
+  (`HDL Cholesterol (mg/dL)`). Ranges `low-high`, `<x`, `>x`.
+  - Preview: every "From your file" select starts **empty**, even with matching header names; set each
+    one (they are native `<select>`s). A **Date Format** select offers `yyyy-mm-dd`, `mm/dd/yyyy`,
+    `dd/mm/yyyy`; with no Timezone column the browser's timezone is used. **Preview** then shows "Detected
+    Labs" (test names, dates, total results; per test: sample value, unit, range); then **Import**.
+  - No unit-mapping step appeared. Write units in US style: `10^3/uL` (shown as 10³/uL), `10^6/uL`,
+    `g/dL`, `fL`, `pg`, `%`. Convert lab-specific spellings (e.g. `10*3/micl`, `pg/cell`) first.
+  - Plain English test names (`Hemoglobin`, `Platelets`, `White Blood Cells (WBC)`, `Neutrophils (absolute)`,
+    `RDW`) were matched to Guava's canonical biomarkers ("Platelet Count", "Neutrophil Count", "RDW (CV)").
+  - Result page: "Import successful! Total entries imported: 1": results with the same date/time combine
+    into one **Lab Result** entry. Guava says an import can be deleted to remove all its entries.
+  - Check: `https://guavahealth.com/records` lists "<date> · Lab Result · <test>, <test> and N more";
+    `https://guavahealth.com/biomarkers` shows each value with unit, month and In range / out of range.
 - Imports are listed under **Data Imports** on `https://guavahealth.com/sources`.
 
 ## Steps

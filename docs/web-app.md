@@ -64,9 +64,10 @@ Status: **V 2026-11-07** means an agent ran the step on a live account. **U** me
 | Upload page, hidden file-input | `https://guavahealth.com/sources/upload-files` | V 2026-11-14 |
 | New Document form after an upload, **Save** | Document Date, Document Short Name (both pre-filled by Guava from the file), Notes, Cancel / Save; then the file shows under Recent Documents as *Extracting* | V 2026-11-14 (21 PDFs saved to a dependent's profile; DICOM via the browser tool rejected as octet-stream; several files at once open a Bulk Upload view) |
 | Import page, Med Usage columns | `https://guavahealth.com/sources/import` | V 2026-11-14 (read) |
+| Lab Results import (map columns, Preview, Import) | `https://guavahealth.com/sources/import` → Lab Results; see `import-csv` | V 2026-12-06 (20 results of one date imported, checked in Records and Biomarkers) |
 | Guava Tags list, tag details, Edit Tag | `/nfc-settings` | V 2026-11-14 (read) |
 | Saving a note with **Update** | | U |
-| Saving a reminder, a new medication, a condition, a tag; Skip/Log; imports | | U |
+| Saving a reminder, a new medication, a condition, a tag; Skip/Log; imports other than Lab Results | | U |
 | Confirming the picker, and saving a group | No save control was visible before a medication was chosen | U |
 
 ## Read-only views the API lacks
